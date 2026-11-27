@@ -41,7 +41,7 @@ enquete-maladie/
 | Tool | Notes |
 | --- | --- |
 | Bash | to run `run.sh` |
-| Python **3.11 or newer** | required by pandas 3.x — https://www.python.org/downloads/ |
+| Python **3.11 or newer**, with `venv` | required by pandas 3.x — https://www.python.org/downloads/ (on Debian/Ubuntu also install `python3-venv`) |
 | `curl`, `unzip`, `tar`, `awk`, `tee`, `sha256sum` or `shasum` | standard command-line tools |
 | Git | to clone the repository |
 
@@ -54,9 +54,18 @@ enquete-maladie/
 git clone https://github.com/oussamapop/enquete-maladie.git
 cd enquete-maladie
 
-# 2. Install the Python dependencies (pandas, numpy, matplotlib)
-python3 -m pip install -r requirements.txt
+# 2. Create and activate an isolated Python environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 3. Install the Python dependencies (pandas, numpy, matplotlib)
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
+
+The virtual environment is required on systems that block `pip install` outside one (error `externally-managed-environment`, e.g. recent Ubuntu/Debian). If `python3 -m venv` fails with `ensurepip is not available`, install the venv module first (Debian/Ubuntu: `sudo apt install python3-venv`).
+
+**Activate the environment** (`source .venv/bin/activate`) in every new terminal before running `./run.sh`, the tests or the GUI.
 
 The dataset is **not** in the repository: `run.sh` downloads it automatically on the first run.
 
@@ -116,7 +125,7 @@ Opens http://127.0.0.1:8765/ in the browser, to run the pipeline and view result
 
 The example in `cron/enquete-maladie.cron.example` runs the pipeline every day at 08:00:
 
-1. Replace `/path/to/enquete-maladie` with the project path (`pwd` prints it)
+1. Replace `/path/to/enquete-maladie` with the project path (`pwd` prints it), in both lines (the `PATH` line makes cron use the `.venv` Python)
 2. `crontab -e` and paste the lines from the example file
 3. `crontab -l` to check it is installed
 

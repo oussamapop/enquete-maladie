@@ -80,7 +80,7 @@ find_python() {
     done
 
     if [[ -n "$first_ok" ]]; then
-        die "Python dependencies are missing. Run: $first_ok -m pip install -r requirements.txt"
+        die "Python dependencies are missing. Activate the virtual environment (source .venv/bin/activate) or create it as described in README.md (python3 -m venv .venv, then python -m pip install -r requirements.txt)"
     fi
 
     die "Python 3.11 or newer is required but was not found. Install it from https://www.python.org/downloads/"
