@@ -138,9 +138,9 @@ Output goes to `logs/cron.log`.
 | Member | Contributions |
 | --- | --- |
 | Oussama Larbi | Data exploration (Bash/AWK); Python analysis and figures; automated tests; first `run.sh` pipeline; checksum |
-| Massil | Cross-platform compatibility (Python auto-detection, checksum tool fallback, file name with trailing space); `trap` cleanup on interruption; read-only raw data; verbose mode (`-v`); runnable cron task; graphical interface (`gui/`) |
-| _Member 3_ | _to complete_ |
-| _Member 4_ | _to complete_ |
+| Massil Attaf | Cross-platform compatibility (Python auto-detection, checksum tool fallback, file name with trailing space); `trap` cleanup on interruption; read-only raw data; verbose mode (`-v`); runnable cron task; graphical interface (`gui/`) |
+| Rahabi Abdelmalek | Code enhancements; additional testing; conclusion of the report |
+| Zahaf Moussaab Abdel Settar | Additional testing; recommendations on selecting the analysis parameters |
 | _Member 5_ | _to complete_ |
 
 ## 4. Produced files (description des fichiers produits)
